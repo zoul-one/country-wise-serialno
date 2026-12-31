@@ -8,7 +8,7 @@ app_license = "mit"
 # Apps
 # ------------------
 
-required_apps = ["erpnext"]
+# required_apps = []
 
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [
@@ -52,7 +52,7 @@ required_apps = ["erpnext"]
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-doctype_js = {"Supplier": "public/js/supplier.js"}
+# doctype_js = {"doctype" : "public/js/doctype.js"}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_kanban_js = {"doctype" : "public/js/doctype_kanban.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
@@ -87,18 +87,21 @@ doctype_js = {"Supplier": "public/js/supplier.js"}
 # ----------
 
 # add methods and filters to jinja environment
-jinja = {"methods": ["country_wise_serialno.barcode.serial_no_barcode"]}
+# jinja = {
+# 	"methods": "country_wise_serialno.utils.jinja_methods",
+# 	"filters": "country_wise_serialno.utils.jinja_filters"
+# }
 
 # Installation
 # ------------
 
 # before_install = "country_wise_serialno.install.before_install"
-after_install = "country_wise_serialno.install.after_install"
+# after_install = "country_wise_serialno.install.after_install"
 
 # Uninstallation
 # ------------
 
-before_uninstall = "country_wise_serialno.install.before_uninstall"
+# before_uninstall = "country_wise_serialno.uninstall.before_uninstall"
 # after_uninstall = "country_wise_serialno.uninstall.after_uninstall"
 
 # Integration Setup
@@ -156,12 +159,13 @@ before_uninstall = "country_wise_serialno.install.before_uninstall"
 # ---------------
 # Hook on document methods and events
 
-doc_events = {
-	"Supplier": {"validate": "country_wise_serialno.supplier.validate"},
-	"Purchase Receipt": {"before_submit": "country_wise_serialno.serial_no.set_country_serial_nos"},
-	"Purchase Invoice": {"before_submit": "country_wise_serialno.serial_no.set_country_serial_nos"},
-	"Serial and Batch Bundle": {"on_submit": "country_wise_serialno.serial_no.set_purchase_country"},
-}
+# doc_events = {
+# 	"*": {
+# 		"on_update": "method",
+# 		"on_cancel": "method",
+# 		"on_trash": "method"
+# 	}
+# }
 
 # Scheduled Tasks
 # ---------------
@@ -274,3 +278,4 @@ doc_events = {
 # ------------
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
+
